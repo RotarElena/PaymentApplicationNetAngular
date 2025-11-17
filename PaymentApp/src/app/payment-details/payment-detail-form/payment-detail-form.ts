@@ -4,11 +4,13 @@ import { PaymentDetail } from '../../shared/payment-detail.model';
 import { NgForm } from '@angular/forms';
 // import { ToastrService } from 'ngx-toastr';
 
-@Component({
+//Utilizatorul apasă Submit → Angular grupează valorile în NgForm și în
+//  obiectul legat service.formData (prin ngModel).
+
+@Component({ //definirea componentei formularului de detalii plata
   selector: 'app-payment-detail-form',
   standalone: false,
-  templateUrl: './payment-detail-form.html',
-  styleUrl: './payment-detail-form.css',
+  templateUrl: './payment-detail-form.html'
 })
 export class PaymentDetailForm {
 constructor(public service: PaymentDetailService
@@ -20,8 +22,8 @@ constructor(public service: PaymentDetailService
 
 onSubmit(form: NgForm) 
 { this.service.formSubmitted = true;
-  if(form.valid){
-    if(this.service.formData.paymentDetailId == 0)
+  if(form.valid){  //verificarea validității UI
+    if(this.service.formData.paymentDetailId == 0)     //modelul/payload are id 0?
       this.insertRecord(form);
     else
       this.updateRecord(form);

@@ -4,6 +4,7 @@ import { environment } from '../../environments/environment';
 import { PaymentDetail } from './payment-detail.model';
 import { NgForm } from '@angular/forms';
 
+// serviciu singleton disponibil la nivel de aplicatie
 @Injectable({
   providedIn: 'root'
 })
@@ -12,9 +13,10 @@ export class PaymentDetailService {
     constructor(private http: HttpClient) { }
     
     list: PaymentDetail[] = [];
-   formData: PaymentDetail = new PaymentDetail()
-     formSubmitted: boolean = false;
-//   constructor(private http: HttpClient) { }
+    // obiectul legat de formular
+    formData: PaymentDetail = new PaymentDetail()
+    formSubmitted: boolean = false;
+
 
   refreshList() {
     this.http.get(this.url)
@@ -40,9 +42,9 @@ export class PaymentDetailService {
     return this.http.delete(this.url + '/' + id)
   }
 
-
+  //resetează UI-ul formularului și resetează modelul this.formData
   resetForm(form: NgForm) {
-    form.form.reset()
+    form.form.reset() //resetează validările și starea UI a formularului
     this.formData = new PaymentDetail()
     this.formSubmitted=false;
   }
